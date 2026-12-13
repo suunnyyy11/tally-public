@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0018",
+    "from": "Uber Receipts <uber.india@uber.com>",
+    "subject": "Your Thursday evening trip with Uber",
+    "date": "2026-12-03",
+    "text": "Thanks for riding, Anita\n\nTotal ₹312.00\nTrip fare ₹297.14\nTaxes ₹14.86\n\nPayment: UPI (anita.k@okicici)\nPickup: Indiranagar 18:42, Drop: Koramangala 19:10\nTrip ID: UB-77120934\n\nYou can unsubscribe from receipts in the app.",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": true,
+    "kind": "receipt",
+    "amount_rupees": 312,
+    "date": "2026-12-03",
+    "merchant": "Uber",
+    "category": "Transport",
+    "payment_method": "UPI",
+    "last4": null,
+    "order_ref": "UB-77120934",
+    "to_person": false,
+    "recurring": false,
+    "cycle": "none",
+    "next_renewal": null,
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}

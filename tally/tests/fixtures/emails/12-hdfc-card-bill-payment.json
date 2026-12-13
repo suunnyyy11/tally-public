@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0012",
+    "from": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+    "subject": "Payment received towards your HDFC Bank Credit Card",
+    "date": "2026-11-18",
+    "text": "Dear Customer,\n\nWe have received a payment of Rs. 18,450.00 on 18 Nov, 2026 towards your HDFC Bank Credit Card ending 4821 from your account XX7305.\n\nThank you for your payment.\n\nThis is a system-generated e-mail, please do not reply to it.",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": true,
+    "kind": "transfer",
+    "amount_rupees": 18450,
+    "date": "2026-11-18",
+    "merchant": "HDFC Bank",
+    "category": null,
+    "payment_method": "bank transfer",
+    "last4": "4821",
+    "order_ref": null,
+    "to_person": false,
+    "recurring": false,
+    "cycle": "none",
+    "next_renewal": null,
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}

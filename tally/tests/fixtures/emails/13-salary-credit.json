@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0013",
+    "from": "ICICI Bank <alerts@icicibank.com>",
+    "subject": "ICICI Bank: Rs. 85,000.00 credited to your account",
+    "date": "2026-11-30",
+    "text": "Dear Customer,\n\nYour ICICI Bank Account XX7305 has been credited with Rs. 85,000.00 on 30-Nov-26. Info: NEFT-ACME TECHNOLOGIES PVT LTD-SALARY NOV 2026. Available balance: Rs. 1,12,340.55.\n\nThis is a system-generated e-mail, please do not reply to it.",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": true,
+    "kind": "credit",
+    "amount_rupees": 85000,
+    "date": "2026-11-30",
+    "merchant": "Acme Technologies",
+    "category": "Income",
+    "payment_method": "bank transfer",
+    "last4": "7305",
+    "order_ref": null,
+    "to_person": false,
+    "recurring": false,
+    "cycle": "none",
+    "next_renewal": null,
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}

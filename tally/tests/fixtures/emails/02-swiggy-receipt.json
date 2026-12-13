@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0002",
+    "from": "Swiggy <noreply@swiggy.in>",
+    "subject": "Your Swiggy order receipt (Order #SW-84213907)",
+    "date": "2026-10-13",
+    "text": "",
+    "html": "<html><head><style>.x{color:red}</style></head><body><h2>Thank you for ordering from Swiggy</h2><p>Order #SW-84213907 placed on 12 Oct 2026</p><table><tr><td>Paneer Butter Masala x1</td><td>&#8377;310.00</td></tr><tr><td>Garlic Naan x2</td><td>&#8377;90.00</td></tr><tr><td>Delivery fee</td><td>&#8377;40.00</td></tr><tr><td>Taxes</td><td>&#8377;46.00</td></tr><tr><td>Total paid</td><td>&#8377;486.00</td></tr></table><p>Paid via HDFC Bank Credit Card ending 4821</p><p>To unsubscribe from promotional emails click here</p><p>Swiggy, Bundl Technologies, Bengaluru</p></body></html>"
+  },
+  "expected": {
+    "is_money_event": true,
+    "kind": "receipt",
+    "amount_rupees": 486,
+    "date": "2026-10-12",
+    "merchant": "Swiggy",
+    "category": "Food delivery",
+    "payment_method": "credit card",
+    "last4": "4821",
+    "order_ref": "SW-84213907",
+    "to_person": false,
+    "recurring": false,
+    "cycle": "none",
+    "next_renewal": null,
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}

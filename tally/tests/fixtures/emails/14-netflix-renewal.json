@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0014",
+    "from": "Netflix <info@netflix.com>",
+    "subject": "Your Netflix membership has been renewed",
+    "date": "2026-11-14",
+    "text": "Hi Anita,\n\nThanks for being a member. We have charged Rs. 649.00 to your HDFC Bank Credit Card ending 4821 for your Netflix Standard plan.\n\nNext billing date: 14 December 2026.\n\nNeed help? Visit the Help Centre. Unsubscribe",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": true,
+    "kind": "subscription_renewal",
+    "amount_rupees": 649,
+    "date": "2026-11-14",
+    "merchant": "Netflix",
+    "category": "Subscriptions",
+    "payment_method": "credit card",
+    "last4": "4821",
+    "order_ref": null,
+    "to_person": false,
+    "recurring": true,
+    "cycle": "monthly",
+    "next_renewal": "2026-12-14",
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}

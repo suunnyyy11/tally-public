@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0001",
+    "from": "HDFC Bank InstaAlerts <alerts@hdfcbank.net>",
+    "subject": "You have done a transaction of Rs. 486.00 on your HDFC Bank Credit Card",
+    "date": "2026-10-12",
+    "text": "Dear Customer,\n\nRs. 486.00 is debited from your HDFC Bank Credit Card ending 4821 towards SWIGGY on 12 Oct, 2026 at 20:41:07.\n\nIf you did not authorise this transaction, please call 1800 202 6161.\n\nThis is a system-generated e-mail, please do not reply to it.",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": true,
+    "kind": "debit",
+    "amount_rupees": 486,
+    "date": "2026-10-12",
+    "merchant": "Swiggy",
+    "category": "Food delivery",
+    "payment_method": "credit card",
+    "last4": "4821",
+    "order_ref": null,
+    "to_person": false,
+    "recurring": false,
+    "cycle": "none",
+    "next_renewal": null,
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}

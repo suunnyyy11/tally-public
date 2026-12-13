@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0016",
+    "from": "Flipkart <offers@flipkart.com>",
+    "subject": "Big Savings Days: up to 70% off, order now!",
+    "date": "2026-11-22",
+    "text": "",
+    "html": "<html><body><h1>Big Savings Days</h1><p>Smartphones from &#8377;6,999 | Headphones from &#8377;499</p><p>Order now and get Rs. 500 cashback on select cards.</p><p>Unsubscribe | Privacy policy</p></body></html>"
+  },
+  "expected": {
+    "is_money_event": false,
+    "kind": "none",
+    "amount_rupees": null,
+    "date": null,
+    "merchant": null,
+    "category": null,
+    "payment_method": null,
+    "last4": null,
+    "order_ref": null,
+    "to_person": false,
+    "recurring": false,
+    "cycle": "none",
+    "next_renewal": null,
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}

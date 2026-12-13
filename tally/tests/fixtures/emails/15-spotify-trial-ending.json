@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0015",
+    "from": "Spotify <no-reply@spotify.com>",
+    "subject": "Your Spotify Premium trial ends in 3 days",
+    "date": "2026-11-20",
+    "text": "Hi Anita,\n\nYour free trial of Spotify Premium Individual ends on 23 Nov 2026. After that you will be charged Rs. 119 per month unless you cancel before then.\n\nManage your plan in your account settings.\n\nUnsubscribe | Privacy policy",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": false,
+    "kind": "renewal_reminder",
+    "amount_rupees": 119,
+    "date": "2026-11-20",
+    "merchant": "Spotify",
+    "category": "Subscriptions",
+    "payment_method": null,
+    "last4": null,
+    "order_ref": null,
+    "to_person": false,
+    "recurring": true,
+    "cycle": "monthly",
+    "next_renewal": "2026-11-23",
+    "trial_ends": "2026-11-23",
+    "confidence": "high"
+  }
+}

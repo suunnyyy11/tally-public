@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0005",
+    "from": "Amazon.in <auto-confirm@amazon.in>",
+    "subject": "Your Amazon.in order #405-1234567-8901234",
+    "date": "2026-10-20",
+    "text": "Hello,\n\nThank you for shopping with us. Your order has been placed.\n\nOrder #405-1234567-8901234\nBoAt Rockerz 450 Bluetooth Headphones\nOrder Total: Rs. 2,499.00\nPayment method: HDFC Bank Credit Card ending in 4821\nArriving: 24 Oct 2026\n\nTo unsubscribe from marketing emails visit Your Account.",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": true,
+    "kind": "receipt",
+    "amount_rupees": 2499,
+    "date": "2026-10-20",
+    "merchant": "Amazon",
+    "category": "Shopping",
+    "payment_method": "credit card",
+    "last4": "4821",
+    "order_ref": "405-1234567-8901234",
+    "to_person": false,
+    "recurring": false,
+    "cycle": "none",
+    "next_renewal": null,
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}

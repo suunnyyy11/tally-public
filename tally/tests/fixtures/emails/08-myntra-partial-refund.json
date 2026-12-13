@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0008",
+    "from": "Myntra <noreply@myntra.com>",
+    "subject": "Refund processed for your return - order MYN-7741209",
+    "date": "2026-11-03",
+    "text": "Hi Anita,\n\nWe have received your returned item (Roadster Slim Fit Jeans) from order MYN-7741209.\nRefund amount: Rs. 1,099 (after coupon adjustment)\nRefunded to: ICICI Bank Debit Card ending 9012\n\nPrivacy policy | Unsubscribe",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": true,
+    "kind": "refund",
+    "amount_rupees": 1099,
+    "date": "2026-11-03",
+    "merchant": "Myntra",
+    "category": "Shopping",
+    "payment_method": "debit card",
+    "last4": "9012",
+    "order_ref": "MYN-7741209",
+    "to_person": false,
+    "recurring": false,
+    "cycle": "none",
+    "next_renewal": null,
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}

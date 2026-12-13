@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0007",
+    "from": "Myntra <noreply@myntra.com>",
+    "subject": "Order confirmed! Your Myntra order MYN-7741209",
+    "date": "2026-10-22",
+    "text": "Hi Anita,\n\nYour order MYN-7741209 is confirmed.\n\nRoadster Slim Fit Jeans x1 - Rs. 1,799\nHRX Running Shoes x1 - Rs. 1,499\nTotal paid: Rs. 3,298\nPayment: ICICI Bank Debit Card ending 9012\n\nTo unsubscribe click here.",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": true,
+    "kind": "receipt",
+    "amount_rupees": 3298,
+    "date": "2026-10-22",
+    "merchant": "Myntra",
+    "category": "Shopping",
+    "payment_method": "debit card",
+    "last4": "9012",
+    "order_ref": "MYN-7741209",
+    "to_person": false,
+    "recurring": false,
+    "cycle": "none",
+    "next_renewal": null,
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}

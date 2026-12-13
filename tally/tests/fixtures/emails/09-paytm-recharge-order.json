@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0009",
+    "from": "Paytm <noreply@paytm.com>",
+    "subject": "Payment successful: Rs. 749 paid for Jio Prepaid recharge",
+    "date": "2026-11-05",
+    "text": "Payment Successful\n\nRs. 749 paid for Jio Prepaid recharge (98XXXXXX21)\nOrder ID: PTM-20261105-5521\nPaid from: Paytm UPI (anita.k@paytm)\nDate: 05 Nov 2026, 09:12 AM\n\nUnsubscribe from Paytm emails",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": true,
+    "kind": "debit",
+    "amount_rupees": 749,
+    "date": "2026-11-05",
+    "merchant": "Jio",
+    "category": "Bills",
+    "payment_method": "UPI",
+    "last4": null,
+    "order_ref": "PTM-20261105-5521",
+    "to_person": false,
+    "recurring": false,
+    "cycle": "none",
+    "next_renewal": null,
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}

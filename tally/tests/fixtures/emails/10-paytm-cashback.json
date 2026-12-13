@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0010",
+    "from": "Paytm <noreply@paytm.com>",
+    "subject": "Cashback of Rs. 25 received on your order PTM-20261105-5521",
+    "date": "2026-11-06",
+    "text": "Congratulations!\n\nYou received Rs. 25 cashback in your Paytm Wallet for order ID PTM-20261105-5521 (Jio Prepaid recharge).\n\nPrivacy policy | Unsubscribe",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": true,
+    "kind": "cashback",
+    "amount_rupees": 25,
+    "date": "2026-11-06",
+    "merchant": "Paytm",
+    "category": "Other",
+    "payment_method": "wallet",
+    "last4": null,
+    "order_ref": "PTM-20261105-5521",
+    "to_person": false,
+    "recurring": false,
+    "cycle": "none",
+    "next_renewal": null,
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}

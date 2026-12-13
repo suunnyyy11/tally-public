@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tally dashboard mockup</title>
+<meta name="claude:search" content="A clickable mockup of a personal money tracker that reads spending from email receipts. It shows a daily safe-to-spend figure, a month pace chart, upcoming subscription renewals, suggestion cards, a spending heatmap, category budgets and a subscription wall. Swiss timetable style: white, black and signal red with large numerals. Also called an expense tracker, budget app or spending dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a money tool, calm and exact, newspaper graphics-desk standard
+   IDEA a Swiss railway timetable for your month: big hanging numerals, strict left edge, red only for trouble
+   PICTURE the month pace chart: your spending as a solid climbing mass against your usual pace and the budget line
+   COLOUR white ground, black ink, one grey, signal red #e4002b only for over-budget and alerts; night #0e0e0e
+   TYPE Archivo 800 at width 112 for numerals and titles, Archivo for text
+   LAYOUT laptop: safe-to-spend figures left, pace chart right, then suggestions + renewals beside recent transactions; phone: stacked, bottom tab bar, add button */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#6a6a6a,#9b9b9b);--line:light-dark(#e2e2e2,#2b2b2b);--soft:light-dark(#f3f3f3,#1a1a1a);--red:light-dark(#e4002b,#ff3b5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{border-top:6px solid var(--ink);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
+.brand{font-weight:800;font-stretch:112%;font-size:22px;letter-spacing:-.02em}
+.month{color:var(--mute);font-size:14px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:10px 14px;text-decoration:none;color:var(--mute);font-weight:600;border-radius:6px;min-height:44px;display:flex;align-items:center}
+.nav a[aria-current]{color:var(--ink);background:var(--soft)}
+.nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding:clamp(24px,3.5vw,48px) 0}
+.band+.band{border-top:1px solid var(--line)}
+h1,h2,.num{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4vw,46px);text-wrap:balance}
+h2{font-size:22px;margin-bottom:14px}
+.lab{font-size:14px;color:var(--mute);margin:0 0 4px}
+.big{font-size:clamp(64px,9vw,112px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.status{font-size:17px;margin:10px 0 22px}
+.status b{color:var(--red)}
+.meter{position:relative;height:14px;background:var(--soft);border-radius:2px;margin:8px 0 6px}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:2px}
+.meter i.over{background:var(--red)}
+.meter u{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--mute)}
+.mrow{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);gap:8px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.kpis .num{font-size:26px;white-space:nowrap}
+.fig{position:relative;min-height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Archivo,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg text.k{fill:var(--ink);font-weight:700}
+svg text.r{fill:var(--red);font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px)}
+.card{border:1px solid var(--line);border-left:4px solid var(--ink);padding:14px 44px 14px 16px;position:relative;margin-bottom:10px;background:var(--bg)}
+.card.alert{border-left-color:var(--red)}
+.card p{margin:0}
+.card .t{font-weight:700}
+.card .s{color:var(--mute);font-size:14px;margin-top:2px}
+.x{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:22px;cursor:pointer;border-radius:6px}
+.x:hover{background:var(--soft)}
+.list{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+button.row{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;min-height:56px}
+button.row:hover{background:var(--soft)}
+.mono{width:36px;height:36px;display:grid;place-items:center;background:var(--soft);font-weight:800;font-stretch:112%;border-radius:4px}
+.when{font-weight:800;font-stretch:112%;font-size:20px;white-space:nowrap;width:64px}
+.nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{font-size:13px;color:var(--mute)}
+.amt{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;text-align:right}
+.flag{color:var(--red);font-weight:700}
+.day{font-size:14px;color:var(--mute);margin:18px 0 0;font-weight:600}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,minmax(0,1fr));gap:4px;max-width:720px}
+.heat button{aspect-ratio:1;border:0;border-radius:3px;padding:0;cursor:pointer;min-width:0}
+.heat button[aria-pressed=true]{outline:3px solid var(--red);outline-offset:1px}
+.legend{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.cats .crow{display:grid;grid-template-columns:9em minmax(0,1fr) 10.5em;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.cats .meter{margin:0}
+.bars .br{display:grid;grid-template-columns:3em minmax(0,1fr);gap:12px;align-items:center;padding:6px 0}
+.bars .bx{display:grid;gap:3px}
+.bars .b{height:12px;border-radius:2px;display:flex;align-items:center}
+.bars .b span{margin-left:calc(100% + 8px);font-size:13px;white-space:nowrap;color:var(--mute)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.recap{background:var(--ink);color:var(--bg);padding:22px}
+.recap .num{font-size:30px}
+.recap p{margin:0 0 14px}
+.recap .lab{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{border:1px solid var(--line);padding:16px;display:grid;gap:4px;align-content:start}
+.tile .num{font-size:28px}
+.tile.warn{border-color:var(--red)}
+.pill{display:inline-block;font-size:13px;font-weight:700;color:var(--red)}
+.bud .crow{grid-template-columns:9em minmax(0,1fr) 8.5em}
+.bud input{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px;text-align:right}
+.fab{position:fixed;right:max(4vw,16px);bottom:24px;width:64px;height:64px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:34px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgb(0 0 0/.25);z-index:5}
+.sheet{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet.on{display:flex}
+.panel{background:var(--bg);width:min(520px,100%);padding:22px max(16px,4vw) 28px;border-top:6px solid var(--ink);max-height:92vh;overflow:auto}
+.amtin{display:flex;align-items:baseline;gap:6px;border-bottom:3px solid var(--ink);margin:10px 0 18px}
+.amtin span{font-size:44px;font-weight:800}
+.amtin input{border:0;background:none;font-size:56px;font-weight:800;font-stretch:112%;width:100%;padding:0;outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips button{border:1px solid var(--line);background:var(--bg);padding:10px 14px;border-radius:22px;min-height:44px;cursor:pointer;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px;margin-bottom:16px}
+.go{width:100%;min-height:52px;border:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:17px;border-radius:6px;cursor:pointer}
+.mail{background:var(--soft);padding:14px;font-size:14px;border-left:4px solid var(--mute);margin:12px 0 16px}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:6px;display:none;gap:16px;align-items:center;z-index:20;white-space:nowrap}
+.toast.on{display:flex}
+.toast button{background:none;border:0;color:var(--red);font-weight:800;cursor:pointer;min-height:36px}
+.note{font-size:13px;color:var(--mute);margin-top:28px}
+.view{display:none}.view.on{display:block}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;grid-auto-flow:dense}
+.blk{background:var(--soft);border-radius:18px;padding:clamp(18px,2vw,26px);--card:var(--bg)}
+.blk .meter{background:var(--line)}
+.blk .mono{background:var(--bg)}
+.blk .list .row:last-child,.blk button.row:last-child{border-bottom:0}
+.blk.red{background:var(--red);color:#fff}
+.blk.red .lab{color:rgb(255 255 255/.8)}
+.blk.recap{background:var(--ink)}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s12{grid-column:span 12}
+.tall{grid-row:span 2}
+.kpi .num{font-size:clamp(22px,3vw,34px);white-space:nowrap}
+.kpi .sub{margin-top:4px}
+.stile{display:grid;gap:4px;align-content:start}
+.stile .num{font-size:30px}
+.stile.warn{box-shadow:inset 0 0 0 2px var(--red)}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.bh label{font-weight:800;font-stretch:112%;font-size:20px}
+.bh input{width:8.5em;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;text-align:right}
+.bcat .num{font-size:30px;margin-top:12px}
+@media(max-width:900px){.s5,.s6,.s7{grid-column:span 12}.s4.blk:not(.kpi){grid-column:span 12}.tall{grid-row:auto}.stile{grid-column:span 6}}
+@media(max-width:600px){.kpi{padding:14px}.kpi .lab{font-size:13px}}
+.empty{color:var(--mute);padding:16px 0}
+@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ .nav{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--bg);border-top:1px solid var(--line);justify-content:space-around;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:6}
+ .nav a{flex:1;justify-content:center;font-size:14px;padding:8px 4px}
+ .fab{bottom:84px}
+ .toast{bottom:164px}
+ .cats .crow,.bud .crow{grid-template-columns:minmax(0,1fr) auto}
+ .cats .crow .meter{grid-column:1/-1;grid-row:2}
+ .kpis .num{font-size:20px}
+ .fig{min-height:260px}
+}
+@media(prefers-reduced-motion:no-preference){.meter i{transition:width .5s ease}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="brand">Tally</div><div class="month">December 2026 · sample data</div>
+ <nav class="nav" aria-label="Sections">
+  <a href="#home" data-v="home">Home</a><a href="#insights" data-v="insights">Insights</a><a href="#subscriptions" data-v="subscriptions">Subscriptions</a><a href="#budgets" data-v="budgets">Budgets</a>
+ </nav>
+</div></header>
+
+<main class="wrap">
+ <section id="v-home" class="view">
+  <div class="band bento">
+   <div class="blk s5">
+    <p class="lab">Safe to spend today</p>
+    <div class="num big" id="safe"></div>
+    <p class="status" id="status"></p>
+    <div class="mrow"><span id="spentLab"></span><span id="budLab"></span></div>
+    <div class="meter" id="totMeter"></div>
+    <div class="mrow"><span>Grey tick: your usual spend by today</span></div>
+   </div>
+   <div class="blk s7"><p class="lab">This month against your usual pace</p><div class="fig"><svg id="pace" role="img" aria-label="Cumulative spending this month versus usual pace and budget"></svg></div></div>
+   <div id="kpis" style="display:contents"></div>
+   <div class="blk s5"><h2>Worth a look</h2><div id="cards"></div></div>
+   <div class="blk s7 tall"><h2>Recent</h2><div id="recent"></div></div>
+   <div class="blk s5"><h2>Coming up in 7 days</h2><ul class="list" id="soon"></ul></div>
+  </div>
+ </section>
+
+ <section id="v-insights" class="view">
+  <div class="band bento">
+   <div class="blk s12 red"><p class="lab">December so far</p><h1 id="finding"></h1></div>
+   <div class="blk s6"><h2>Every day, last 13 weeks</h2><div class="heat" id="heat"></div>
+    <div class="legend">Less <i style="background:var(--card)"></i><i style="background:color-mix(in srgb,var(--ink) 25%,var(--card))"></i><i style="background:color-mix(in srgb,var(--ink) 55%,var(--card))"></i><i style="background:var(--ink)"></i> More · tap a day</div>
+    <div id="dayList"></div></div>
+   <div class="blk s6 cats"><h2>Categories: spent, budget and usual by today</h2><div id="cats"></div></div>
+   <div class="blk s4 bars"><h2>Money in vs out</h2><div id="inout"></div><p class="sub">December is 9 days in.</p></div>
+   <div class="blk s4"><h2>Top merchants this month</h2><ul class="list" id="merch"></ul></div>
+   <div class="blk s4 recap" id="recap"></div>
+  </div>
+ </section>
+
+ <section id="v-subscriptions" class="view">
+  <div class="band bento">
+   <div class="blk s5"><p class="lab">You pay for subscriptions</p><div class="num big" id="subYear"></div><p class="status" id="subNote"></p></div>
+   <div class="blk s7"><h2>Renewing next</h2><ul class="list" id="subNext"></ul></div>
+   <div id="tiles" style="display:contents"></div>
+  </div>
+ </section>
+
+ <section id="v-budgets" class="view">
+  <div class="band bento" id="budRows"></div>
+ </section>
+ <p class="note">Mockup with made-up transactions for 1 Jul to 9 Dec 2026. Nothing here is connected to a real inbox.</p>
+</main>
+
+<button class="fab" id="fab" aria-label="Quick add a spend">+</button>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="undo">Undo</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const TODAY=new Date(2026,11,9),DAY=9,DIM=31,LEFT=DIM-DAY+1;
+const dl=d=>d.getDate()+' '+MON[d.getMonth()];
+const same=(a,b)=>a.toDateString()===b.toDateString();
+let seed=20261209;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const pick=a=>a[Math.floor(rnd()*a.length)];
+
+const CATS=[['food','Food delivery'],['groc','Groceries'],['travel','Transport'],['shop','Shopping'],['fun','Going out'],['bills','Bills'],['subs','Subscriptions'],['other','Other']];
+const cn=id=>(CATS.find(c=>c[0]===id)||[0,'Income'])[1];
+const MERCH={food:[['Swiggy',180,650],['Zomato',200,720]],groc:[['Blinkit',150,900],['Zepto',120,800],['BigBasket',900,2400]],travel:[['Uber',120,450],['Ola',100,380],['Rapido',40,120],['Indian Oil',500,1500]],shop:[['Amazon',300,2500],['Myntra',600,2200],['Flipkart',400,3000]],fun:[['BookMyShow',250,900],['PVR Cinemas',300,800],['Third Wave Coffee',180,450]],other:[['UPI to Ravi K',100,800],['MedPlus',150,700],['UPI to chai stall',20,60]]};
+const SUBS=[
+ {name:'Netflix',price:649,day:12,stream:1},
+ {name:'Spotify',price:139,old:119,hike:new Date(2026,10,15),day:15},
+ {name:'JioHotstar',price:299,day:18,stream:1},
+ {name:'YouTube Premium',price:149,day:20,stream:1},
+ {name:'iCloud+',price:75,day:22},
+ {name:'Cult.fit',price:1499,day:28},
+ {name:'Google One',price:130,day:4},
+ {name:'Amazon Prime',price:1499,yearly:new Date(2027,1,14)},
+ {name:'Duolingo Super',price:1079,yearly:new Date(2027,11,11),trial:new Date(2026,11,11)}];
+
+const TX=[];let nid=1;
+const add=(d,o)=>TX.push(Object.assign({id:nid++,date:new Date(d),src:'email'},o));
+for(let d=new Date(2026,6,1);d<=TODAY;d.setDate(d.getDate()+1)){
+ const dd=d.getDate(),dec=d.getMonth()===11;
+ if(dd===1)add(d,{type:'in',merchant:'Salary',cat:'income',amt:120000});
+ if(dd===3)add(d,{merchant:'BESCOM electricity',cat:'bills',amt:Math.round(1100+rnd()*800)});
+ if(dd===5)add(d,{merchant:'Airtel',cat:'bills',amt:599});
+ if(dd===7)add(d,{merchant:'ACT Fibernet',cat:'bills',amt:999});
+ for(const s of SUBS)if(s.day===dd)add(d,{merchant:s.name,cat:'subs',amt:s.hike&&d<s.hike?s.old:s.price});
+ const w={food:dec?.38:.22,groc:.2,travel:.22,shop:.1,fun:.12,other:.14};
+ if(rnd()<.45)add(d,{merchant:pick(['UPI to chai stall','UPI to auto driver','UPI to Ravi K','Cash']),cat:'other',amt:Math.round(20+rnd()*180),src:'quick'});
+ const n=1+Math.floor(rnd()*3);
+ for(let i=0;i<n;i++){
+  let t=rnd()*Object.values(w).reduce((a,b)=>a+b,0),cat='other';
+  for(const k in w){t-=w[k];if(t<=0){cat=k;break}}
+  const [m,lo,hi]=pick(MERCH[cat]);
+  add(d,{merchant:m,cat,amt:Math.round(lo+rnd()*(hi-lo)),src:m.startsWith('UPI')||m==='Rapido'?'quick':'email'});
+ }
+}
+add(new Date(2026,11,7),{merchant:'BookMyShow',cat:'fun',amt:499,dup:1});
+add(new Date(2026,11,7),{merchant:'BookMyShow',cat:'fun',amt:499,dup:1});
+add(new Date(2026,11,9),{merchant:'Amazon',cat:'shop',amt:1299,check:1});
+
+const outs=()=>TX.filter(t=>t.type!=='in');
+const inM=(t,m)=>t.date.getFullYear()===2026&&t.date.getMonth()===m;
+const PAST=[6,7,8,9,10];
+const sum=a=>a.reduce((s,t)=>s+t.amt,0);
+const usualCat={},usualCatByDay={};
+for(const [c] of CATS){usualCat[c]=sum(outs().filter(t=>t.cat===c&&PAST.some(m=>inM(t,m))))/PAST.length;usualCatByDay[c]=sum(outs().filter(t=>t.cat===c&&PAST.some(m=>inM(t,m))&&t.date.getDate()<=DAY))/PAST.length}
+const usualByDay=[0];for(let d=1;d<=DIM;d++)usualByDay[d]=sum(outs().filter(t=>PAST.some(m=>inM(t,m))&&t.date.getDate()<=d))/PAST.length;
+const r500=x=>Math.max(500,Math.round(x/500)*500);
+const BUD={};for(const [c] of CATS)BUD[c]=r500(usualCat[c]*(c==='food'?.85:1.05));
+const budTotal=()=>Object.values(BUD).reduce((a,b)=>a+b,0);
+const dec=()=>outs().filter(t=>inM(t,11));
+const spentCat=c=>sum(dec().filter(t=>t.cat===c));
+const hidden=new Set();
+
+function meter(spent,bud,usual){const p=Math.min(100,spent/bud*100);return `<i class="${spent>bud?'over':''}" style="width:${p}%"></i>`+(usual!=null?`<u style="left:${Math.min(100,usual/bud*100)}%"></u>`:'')}
+
+function home(){
+ const spent=sum(dec()),bt=budTotal(),safe=Math.max(0,(bt-spent)/LEFT),diff=spent-usualByDay[DAY];
+ $('#safe').textContent=fmt(safe);
+ $('#status').innerHTML=diff>0?`You are <b>${fmt(diff)} ahead</b> of your usual pace for 9 December.`:`On track: ${fmt(-diff)} under your usual pace.`;
+ $('#spentLab').textContent=fmt(spent)+' spent';$('#budLab').textContent='of '+fmt(bt)+' budget';
+ $('#totMeter').innerHTML=meter(spent,bt,usualByDay[DAY]);
+ const inc=sum(TX.filter(t=>t.type==='in'&&inM(t,11)));
+ $('#kpis').innerHTML=[['Days left',LEFT,'in December'],['Money in',fmt(inc),'salary on 1 Dec'],['Logged for you',Math.round(dec().filter(t=>t.src==='email').length/dec().length*100)+'%','read from email']].map(([l,v,s])=>`<div class="blk s4 kpi"><p class="lab">${l}</p><div class="num">${v}</div><p class="sub">${s}</p></div>`).join('');
+ const cards=suggestions().filter(c=>!hidden.has(c.id));
+ $('#cards').innerHTML=cards.length?cards.map(c=>`<div class="card ${c.alert?'alert':''}"><p class="t">${c.t}</p><p class="s">${c.s}</p><button class="x" data-hide="${c.id}" aria-label="Dismiss">×</button></div>`).join(''):'<p class="empty">All caught up.</p>';
+ $('#soon').innerHTML=upcoming(7).map(u=>`<li class="row"><span class="when">${dl(u.date)}</span><span><div class="nm">${esc(u.name)}</div><div class="sub">${u.note}</div></span><span class="amt">${fmt(u.price)}</span></li>`).join('');
+ $('#recent').innerHTML=txList(outs().filter(t=>t.date>=new Date(2026,11,6)).sort((a,b)=>b.date-a.date||b.id-a.id));
+ drawPace();
+}
+function txList(list){
+ let out='',last='';
+ for(const t of list){const k=t.date.toDateString();if(k!==last){last=k;const lbl=same(t.date,TODAY)?'Today':same(t.date,new Date(2026,11,8))?'Yesterday':dl(t.date);out+=`<p class="day">${lbl}</p>`}
+  out+=`<button class="row" data-tx="${t.id}"><span class="mono">${esc(t.merchant.replace('UPI to ','')[0])}</span><span><div class="nm">${esc(t.merchant)}</div><div class="sub">${t.check?'<span class="flag">Check category</span> · ':''}${cn(t.cat)} · ${t.src==='quick'?'quick add':'from email'}</div></span><span class="amt">${fmt(t.amt)}</span></button>`}
+ return out||'<p class="empty">Nothing yet.</p>';
+}
+function upcoming(days){
+ const end=new Date(TODAY);end.setDate(end.getDate()+days);const res=[];
+ for(const s of SUBS){let d;
+  if(s.trial)d=s.trial;else if(s.yearly)d=s.yearly;else{d=new Date(2026,11,s.day);if(d<TODAY)d=new Date(2027,0,s.day)}
+  if(d>=TODAY&&d<=end)res.push({date:d,name:s.name,price:s.price,note:s.trial?'Free trial ends, then yearly':s.hike?'Price went up from '+fmt(s.old):'Monthly'})}
+ return res.sort((a,b)=>a.date-b.date);
+}
+function suggestions(){
+ const c=[];
+ const f=spentCat('food'),fp=Math.round(f/BUD.food*100);
+ if(fp>40)c.push({id:'food',alert:fp>60,t:`Food delivery is at ${fp}% of budget with ${LEFT} days left`,s:`${fmt(f)} of ${fmt(BUD.food)}. By now you usually spend ${fmt(usualCatByDay.food)}.`});
+ c.push({id:'dup',alert:1,t:'Possible double charge: BookMyShow ₹499 twice on 7 Dec',s:'Two identical receipts 0 minutes apart. Worth checking with your bank.'});
+ c.push({id:'trial',t:'Duolingo Super trial turns paid on 11 Dec',s:'₹1,079 a year unless you cancel before then.'});
+ const st=SUBS.filter(s=>s.stream);c.push({id:'stream',t:`3 streaming services cost ${fmt(st.reduce((a,s)=>a+s.price,0))} a month`,s:st.map(s=>s.name).join(', ')+'. Keep all three?'});
+ c.push({id:'spot',t:'Spotify went from ₹119 to ₹139',s:'Price rise spotted on the 15 Nov receipt.'});
+ return c;
+}
+let paceRO;
+function drawPace(){
+ const s=$('#pace');const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const L=8,R=W<520?70:96,T=24,B=28,bt=budTotal();
+  const cum=[0];for(let d=1;d<=DAY;d++)cum[d]=sum(dec().filter(t=>t.date.getDate()<=d));
+  const ymax=Math.max(bt,usualByDay[DIM])*1.08;
+  const x=d=>L+(d-1)/(DIM-1)*(W-L-R),y=v=>T+(1-v/ymax)*(H-T-B);
+  const up=usualByDay.slice(1).map((v,i)=>`${x(i+1)},${y(v)}`).join(' ');
+  const me=cum.slice(1).map((v,i)=>`${x(i+1)},${y(v)}`).join(' ');
+  const ticks=(W<520?[1,15,31]:[1,8,15,22,31]).map(d=>`<text x="${x(d)}" y="${H-6}" text-anchor="middle">${d} Dec</text>`).join('');
+  s.innerHTML=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--line)"/>
+  <line x1="${L}" x2="${W-R}" y1="${y(bt)}" y2="${y(bt)}" stroke="var(--red)" stroke-width="1.5"/>
+  <text class="r" x="${W-R+8}" y="${y(bt)+4}">Budget</text><text x="${W-R+8}" y="${y(bt)+20}">${fmt(bt/1000)}k</text>
+  <polyline points="${up}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="${W-R+8}" y="${Math.abs(y(usualByDay[DIM])-y(bt))<34?y(bt)+40:y(usualByDay[DIM])+4}">Usual</text>
+  <polygon points="${x(1)},${H-B} ${me} ${x(DAY)},${H-B}" fill="color-mix(in srgb,var(--ink) 14%,transparent)"/>
+  <polyline points="${me}" fill="none" stroke="var(--ink)" stroke-width="3"/>
+  <circle cx="${x(DAY)}" cy="${y(cum[DAY])}" r="5" fill="var(--ink)"/>
+  <text class="k" x="${x(DAY)+10}" y="${y(cum[DAY])-8}">You ${fmt(cum[DAY])}</text>${ticks}`;
+ };
+ if(!paceRO){paceRO=new ResizeObserver(draw);paceRO.observe(s)}draw();
+}
+
+let pickedDay=null;
+function insights(){
+ const ratios=CATS.filter(([c])=>usualCatByDay[c]>300).map(([c,n])=>({n,r:spentCat(c)/usualCatByDay[c]})).sort((a,b)=>b.r-a.r);
+ const top=ratios[0];$('#finding').textContent=top.r>1.1?`${top.n} is running ${Math.round((top.r-1)*100)}% above your usual pace`:'Every category is close to your usual pace';
+ const days=[];const start=new Date(TODAY);start.setDate(start.getDate()-90-((start.getDay()+6)%7));
+ for(let d=new Date(start);d<=TODAY;d.setDate(d.getDate()+1))days.push(new Date(d));
+ const tot=d=>sum(outs().filter(t=>same(t.date,d)));const mx=Math.max(...days.map(tot));
+ $('#heat').innerHTML=days.map((d,i)=>{const v=tot(d),p=Math.round(Math.sqrt(v/mx)*100);return `<button data-day="${i}" aria-pressed="${pickedDay&&same(d,pickedDay)}" title="${dl(d)}: ${fmt(v)}" aria-label="${dl(d)}: ${fmt(v)}" style="background:color-mix(in srgb,var(--ink) ${p}%,var(--bg))"></button>`}).join('');
+ $('#heat').onclick=e=>{const b=e.target.closest('[data-day]');if(!b)return;pickedDay=days[+b.dataset.day];insights()};
+ $('#dayList').innerHTML=pickedDay?txList(outs().filter(t=>same(t.date,pickedDay))):'';
+ $('#cats').innerHTML=CATS.map(([c,n])=>`<div class="crow"><span class="nm">${n}</span><div class="meter">${meter(spentCat(c),BUD[c],usualCatByDay[c])}</div><span class="amt">${spentCat(c)>BUD[c]?'<span class="flag">':'<span>'}${fmt(spentCat(c))}</span> <span class="sub">/ ${fmt(BUD[c])}</span></span></div>`).join('');
+ const months=[6,7,8,9,10,11].map(m=>({m,i:sum(TX.filter(t=>t.type==='in'&&inM(t,m))),o:sum(outs().filter(t=>inM(t,m)))}));const mm=Math.max(...months.map(v=>Math.max(v.i,v.o)))*1.35;
+ $('#inout').innerHTML=months.map(v=>`<div class="br"><span class="sub">${MON[v.m]}</span><div class="bx"><div class="b" style="width:${v.i/mm*100}%;background:var(--mute)"><span>in ${fmt(v.i/1000)}k</span></div><div class="b" style="width:${v.o/mm*100}%;background:var(--ink)"><span>out ${fmt(v.o/1000)}k</span></div></div></div>`).join('');
+ const by={};for(const t of dec())by[t.merchant]=(by[t.merchant]||0)+t.amt;
+ $('#merch').innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([m,v])=>`<li class="row"><span class="mono">${esc(m.replace('UPI to ','')[0])}</span><span class="nm">${esc(m)}</span><span class="amt">${fmt(v)}</span></li>`).join('');
+ const nov=outs().filter(t=>inM(t,10)),dsum={};for(const t of nov)dsum[t.date.getDate()]=(dsum[t.date.getDate()]||0)+t.amt;
+ const bd=Object.entries(dsum).sort((a,b)=>b[1]-a[1])[0],nm={};for(const t of nov)nm[t.merchant]=(nm[t.merchant]||0)+1;const tm=Object.entries(nm).sort((a,b)=>b[1]-a[1])[0];
+ $('#recap').innerHTML=`<h2>November in short</h2><p class="lab">Spent</p><p class="num">${fmt(sum(nov))}</p><p class="lab">Biggest day</p><p class="num">${bd[0]} Nov · ${fmt(bd[1])}</p><p class="lab">Most visited</p><p class="num">${esc(tm[0])} × ${tm[1]}</p><p class="lab">Logged without typing</p><p class="num" style="margin:0">${Math.round(nov.filter(t=>t.src==='email').length/nov.length*100)}%</p>`;
+}
+
+function subs(){
+ const monthly=SUBS.filter(s=>s.day),yearly=SUBS.filter(s=>s.yearly&&!s.trial);
+ const yr=monthly.reduce((a,s)=>a+s.price*12,0)+yearly.reduce((a,s)=>a+s.price,0);
+ $('#subYear').textContent=fmt(yr)+' a year';
+ $('#subNote').textContent=`${fmt(yr/12)} a month across ${monthly.length+yearly.length} subscriptions, plus ₹1,079 if the Duolingo trial turns paid.`;
+ $('#subNext').innerHTML=upcoming(30).map(u=>`<li class="row"><span class="when">${dl(u.date)}</span><span><div class="nm">${esc(u.name)}</div><div class="sub">${u.note}</div></span><span class="amt">${fmt(u.price)}</span></li>`).join('');
+ $('#tiles').innerHTML=SUBS.map(s=>{const flag=s.trial?'Trial ends '+dl(s.trial):s.hike?'Up from '+fmt(s.old):s.stream?'Overlaps other streaming':'';
+  const next=s.trial?s.trial:s.yearly?s.yearly:(s.day>=DAY?new Date(2026,11,s.day):new Date(2027,0,s.day));
+  return `<div class="blk s4 stile ${s.trial||s.hike?'warn':''}"><span class="nm">${esc(s.name)}</span><span class="num">${fmt(s.price)}</span><span class="sub">${s.day?'monthly':'yearly'} · next ${dl(next)}</span>${flag?`<span class="pill">${flag}</span>`:''}</div>`}).join('');
+}
+
+function budgets(){
+ $('#budRows').innerHTML=`<div class="blk s12 recap"><p class="lab">Monthly budgets</p><h1>${fmt(budTotal())} a month across ${CATS.length} categories</h1><p class="lab" style="margin-top:10px">Change any number; Home and Insights update straight away. Sample budgets were set near your usual spending.</p></div>`+CATS.map(([c,n])=>{const s=spentCat(c),over=s>BUD[c];return `<div class="blk s6 bcat"><div class="bh"><label for="b-${c}">${n}</label><input id="b-${c}" data-b="${c}" type="number" inputmode="numeric" min="0" step="500" value="${BUD[c]}"></div><div class="meter">${meter(s,BUD[c],usualCatByDay[c])}</div><div class="num ${over?'flag':''}">${fmt(s)}</div><p class="sub">spent so far · ${over?'over by '+fmt(s-BUD[c]):fmt(BUD[c]-s)+' left'} · usual by today ${fmt(usualCatByDay[c])}</p></div>`}).join('');
+}
+$('#budRows').addEventListener('change',e=>{const c=e.target.dataset.b;if(!c)return;BUD[c]=Math.max(0,+e.target.value||0);budgets()});
+
+const VIEWS={home,insights,subscriptions:subs,budgets};
+function route(){const v=VIEWS[location.hash.slice(1)]?location.hash.slice(1):'home';
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('.nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ VIEWS[v]();}
+window.addEventListener('hashchange',route);
+
+const sheet=$('#sheet'),panel=$('#panel');
+const open=h=>{panel.innerHTML=h;sheet.classList.add('on');const f=panel.querySelector('input,select,button');f&&f.focus()};
+const close=()=>sheet.classList.remove('on');
+sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+let pickCat='food';
+$('#fab').onclick=()=>{pickCat='food';open(`<h2>Quick add</h2><p class="sub">For UPI, cash and anything that never reaches your inbox.</p>
+ <label class="amtin"><span>₹</span><input id="qa-amt" type="number" inputmode="decimal" placeholder="0" aria-label="Amount"></label>
+ <div class="chips" id="qa-cats">${CATS.map(([c,n])=>`<button type="button" data-c="${c}" aria-pressed="${c===pickCat}">${n}</button>`).join('')}</div>
+ <input class="field" id="qa-note" placeholder="What was it? (optional)" aria-label="Note">
+ <button class="go" id="qa-go">Add</button>`)};
+let lastAdded=null,toastT;
+panel.addEventListener('click',e=>{
+ const c=e.target.closest('[data-c]');if(c){pickCat=c.dataset.c;panel.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b===c));return}
+ if(e.target.id==='qa-go'){const a=+$('#qa-amt').value;if(!(a>0)){$('#qa-amt').focus();return}
+  const note=$('#qa-note').value.trim()||cn(pickCat);add(TODAY,{merchant:note,cat:pickCat,amt:Math.round(a),src:'quick'});lastAdded=nid-1;close();
+  $('#toastMsg').textContent=`Added ${fmt(a)} to ${cn(pickCat)}`;$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),5000);route()}
+ if(e.target.id==='tx-ok'){close();route()}
+});
+panel.addEventListener('change',e=>{if(e.target.id==='tx-cat'){const t=TX.find(t=>t.id===+e.target.dataset.id);t.cat=e.target.value;t.check=0;route()}});
+$('#undo').onclick=()=>{const i=TX.findIndex(t=>t.id===lastAdded);if(i>=0)TX.splice(i,1);$('#toast').classList.remove('on');route()};
+document.addEventListener('click',e=>{
+ const h=e.target.closest('[data-hide]');if(h){hidden.add(h.dataset.hide);home();return}
+ const b=e.target.closest('[data-tx]');if(!b)return;const t=TX.find(x=>x.id===+b.dataset.tx);
+ const d=t.date,ds=`${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-26`;
+ const mail=t.src==='quick'?'<p class="sub">You added this with quick add.</p>':`<div class="mail"><b>From: Your bank · debit alert</b><br>Rs.${t.amt}.00 has been debited from account **4821 to ${esc(t.merchant.toUpperCase())} on ${ds}. Not you? Call your bank.</div>`;
+ open(`<p class="lab">${dl(d)} · ${t.src==='quick'?'quick add':'read from email'}</p><div class="num big" style="font-size:56px">${fmt(t.amt)}</div><h2 style="margin-top:8px">${esc(t.merchant)}</h2>${t.check?'<p class="flag">Not sure if this was Shopping or Groceries. Pick one.</p>':''}${mail}
+ <label class="lab" for="tx-cat">Category</label><select class="field" id="tx-cat" data-id="${t.id}">${CATS.map(([c,n])=>`<option value="${c}" ${c===t.cat?'selected':''}>${n}</option>`).join('')}</select>
+ <button class="go" id="tx-ok">Done</button>`);
+});
+route();
+}
+</script>
+</body>
+</html>

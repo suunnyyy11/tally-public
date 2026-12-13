@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0019",
+    "from": "Disney+ Hotstar <noreply@hotstar.com>",
+    "subject": "Your Hotstar subscription has been renewed",
+    "date": "2026-12-02",
+    "text": "Hi,\n\nYour Disney+ Hotstar Super annual plan has been renewed for Rs. 1,499.00. Paid via ICICI Bank Debit Card ending 9012.\n\nPlan valid until 02 Dec 2027.\n\nUnsubscribe | Privacy policy",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": true,
+    "kind": "subscription_renewal",
+    "amount_rupees": 1499,
+    "date": "2026-12-02",
+    "merchant": "Hotstar",
+    "category": "Subscriptions",
+    "payment_method": "debit card",
+    "last4": "9012",
+    "order_ref": null,
+    "to_person": false,
+    "recurring": true,
+    "cycle": "yearly",
+    "next_renewal": "2027-12-02",
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}

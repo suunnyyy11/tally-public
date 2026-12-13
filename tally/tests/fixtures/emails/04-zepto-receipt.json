@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0004",
+    "from": "Zepto <noreply@zeptonow.com>",
+    "subject": "Your Zepto order receipt",
+    "date": "2026-10-18",
+    "text": "Order delivered in 9 minutes\n\nOrder ID: ZP-5530187\nItems: Amul Milk 1L x2, Eggs x12, Bananas 1kg, Onions 2kg\nItem total: Rs. 598.00\nHandling & delivery: Rs. 44.00\nBill total: Rs. 642.00\nPaid via UPI (anita.k@okicici)\n\nUnsubscribe from these emails\nZepto Marketplace Pvt Ltd, Mumbai",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": true,
+    "kind": "receipt",
+    "amount_rupees": 642,
+    "date": "2026-10-18",
+    "merchant": "Zepto",
+    "category": "Groceries",
+    "payment_method": "UPI",
+    "last4": null,
+    "order_ref": "ZP-5530187",
+    "to_person": false,
+    "recurring": false,
+    "cycle": "none",
+    "next_renewal": null,
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}

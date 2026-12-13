@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0011",
+    "from": "PhonePe <noreply@phonepe.com>",
+    "subject": "Rs. 50 cashback credited to your account",
+    "date": "2026-11-09",
+    "text": "Hi,\n\n₹50 cashback credited to your PhonePe account as part of the Diwali Dhamaka offer.\n\nUnsubscribe | Privacy policy",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": true,
+    "kind": "cashback",
+    "amount_rupees": 50,
+    "date": "2026-11-09",
+    "merchant": "PhonePe",
+    "category": "Other",
+    "payment_method": "UPI",
+    "last4": null,
+    "order_ref": null,
+    "to_person": false,
+    "recurring": false,
+    "cycle": "none",
+    "next_renewal": null,
+    "trial_ends": null,
+    "confidence": "medium"
+  }
+}

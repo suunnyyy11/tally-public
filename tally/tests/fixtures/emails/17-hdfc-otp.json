@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0017",
+    "from": "HDFC Bank <alerts@hdfcbank.net>",
+    "subject": "OTP for your transaction",
+    "date": "2026-11-25",
+    "text": "482913 is the OTP for your transaction of INR 450.00 at AMAZON on your HDFC Bank Credit Card ending 4821. Valid for 3 minutes. Do not share this OTP with anyone.\n\nThis is a system generated e-mail, do not reply.",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": false,
+    "kind": "none",
+    "amount_rupees": null,
+    "date": null,
+    "merchant": null,
+    "category": null,
+    "payment_method": null,
+    "last4": null,
+    "order_ref": null,
+    "to_person": false,
+    "recurring": false,
+    "cycle": "none",
+    "next_renewal": null,
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}

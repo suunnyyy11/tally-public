@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0006",
+    "from": "Amazon.in <return@amazon.in>",
+    "subject": "Your refund for order #405-1234567-8901234",
+    "date": "2026-11-04",
+    "text": "Hello,\n\nWe have processed your refund of Rs. 2,499.00 for order #405-1234567-8901234 (BoAt Rockerz 450 Bluetooth Headphones).\n\nThe amount will be credited to your HDFC Bank Credit Card ending in 4821 within 3-5 business days.\n\nThis is a system generated message, do not reply.",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": true,
+    "kind": "refund",
+    "amount_rupees": 2499,
+    "date": "2026-11-04",
+    "merchant": "Amazon",
+    "category": "Shopping",
+    "payment_method": "credit card",
+    "last4": "4821",
+    "order_ref": "405-1234567-8901234",
+    "to_person": false,
+    "recurring": false,
+    "cycle": "none",
+    "next_renewal": null,
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}

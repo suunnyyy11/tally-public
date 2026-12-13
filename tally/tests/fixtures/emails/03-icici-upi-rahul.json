@@ -1,0 +1,27 @@
+{
+  "raw": {
+    "gmailId": "fx-0003",
+    "from": "ICICI Bank <credit_cards@icicibank.com>",
+    "subject": "ICICI Bank: Rs. 1,200.00 debited via UPI",
+    "date": "2026-10-15",
+    "text": "Dear Customer,\n\nYour ICICI Bank Account XX7305 has been debited with Rs. 1,200.00 on 15-Oct-26 and credited to VPA rahul@okaxis (Rahul Sharma). UPI Ref No. 628834410291.\n\nIf you did not do this, call 1800 1080.\n\nThis is a system-generated e-mail, please do not reply to it.",
+    "html": null
+  },
+  "expected": {
+    "is_money_event": true,
+    "kind": "debit",
+    "amount_rupees": 1200,
+    "date": "2026-10-15",
+    "merchant": "Rahul Sharma",
+    "category": "People",
+    "payment_method": "UPI",
+    "last4": "7305",
+    "order_ref": null,
+    "to_person": true,
+    "recurring": false,
+    "cycle": "none",
+    "next_renewal": null,
+    "trial_ends": null,
+    "confidence": "high"
+  }
+}
